@@ -2,7 +2,7 @@
 // Los operadores lógicos son herramientas que nos permiten combinar varias comparaciones en una sola línea.
 // Son el motor detrás de la toma de decisiones complejas en la programación.En JavaScript,existen tres operadores principales:
 
-// &&--||--!
+// && ambas condiciones deben cumplirse--|| --!
 let citaMedica = Number(prompt("Cuantas citas medicas al año vas (1-10)? "))
 let numeroDeCita = Number(prompt("Cual es el numero de cita que tienes (1-2000)"))
 let epsAtencion = prompt("Su Eps es Compensar (Si/No)").toLowerCase();

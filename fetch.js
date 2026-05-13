@@ -30,19 +30,3 @@ fetch('https://jsonplaceholder.typicode.com/users/1')
     });
 
 
-
-// Ejemplo 2: Enviar datos (Petición POST)
-// También puedes usar fetch para enviar información, como cuando un usuario llena un formulario de registro.
-
-// fetch('https://ejemplo.com/api/usuarios', {
-//   method: 'POST', // Especificamos que vamos a "enviar"
-//     headers: {
-//     'Content-Type': 'application/json' // Decimos que enviamos un JSON
-//     },
-//     body: JSON.stringify({
-//     nombre: 'Juan Pérez',
-//     email: 'juan@correo.com'
-//     })
-// })
-//     .then(res => res.json())
-//     .then(datos => console.log("Usuario creado:", datos));

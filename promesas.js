@@ -1,60 +1,39 @@
-// En JavaScript, una Promesa es un objeto que representa el éxito o el fracaso eventual de una operación asíncrona.
-// Imagina que pides comida a domicilio: el restaurante te da un "ticket". Ese ticket no es la comida,
-// pero es la promesa de que la recibirás. Mientras esperas, la promesa está pendiente. Si la comida llega, la promesa se cumple;
-// si el restaurante se queda sin ingredientes, la promesa se rechaza.
+// 1. Seleccionamos los elementos del HTML por su ID
+const boton = document.getElementById("btnEjecutar");
+const texto = document.getElementById("resultado1");
 
-// Estados de una Promesa
-// Pending (Pendiente): Estado inicial, no se ha cumplido ni rechazado.
-
-// Fulfilled (Cumplida): La operación se completó con éxito.
-
-// Rejected (Rechazada): La operación falló.
-
-// Ejemplo 1: Creación de una Promesa básica
-// En este ejemplo, simulamos una validación de seguridad simple.
-
-
-const comprobarPermiso = new Promise((resolve, reject) => {
-    const tieneAcceso = true;
-
-    if (tieneAcceso) {
-    resolve("¡Acceso concedido!");
-    } else {
-    reject("Error: No tienes permisos.");
-    }
-});
-
-// Consumiendo la promesa
-comprobarPermiso
-  .then((mensaje) => console.log(mensaje)) // Se ejecuta si hay éxito
-  .catch((error) => console.error(error)); // Se ejecuta si hay error
-
-
-
-// Ejemplo 2: Simulación de una operación asíncrona (API)
-// Las promesas son vitales para tareas que toman tiempo, como descargar datos de un servidor.
-// Usamos setTimeout para simular una espera de 2 segundos.
-
-function obtenerDatosUsuario() {
-    return new Promise((resolve, reject) => {
-    console.log("Cargando datos...");
+// 2. Definimos la función que contiene la lógica
+const consultarBaseDeDatos = () => {
     
-    setTimeout(() => {
-    const exito = true;
-    if (exito) {
-        resolve({ id: 1, nombre: "Carlos" });
-    } else {
-        reject("No se pudo conectar con el servidor.");
-    }
-    }, 2000);
-    });
-}
+    // 3. Cambiamos el texto visual antes de empezar
+    texto.innerText = "Buscando en la base de datos...";
+    
+    // 4. Creamos la Promesa (el contrato)
+    const promesa = new Promise((resolve, reject) => {
+        // Simulamos un resultado aleatorio (éxito o fallo)
+        const exito = Math.random() > 0.5;
 
-// Usando la promesa
-obtenerDatosUsuario()
-    .then((usuario) => {
-    console.log("Datos recibidos:", usuario.nombre);
-    })
-    .catch((err) => {
-    console.log("Algo salió mal:", err);
+        // 5. Simulamos un retraso de 2 segundos (asincronía)
+        setTimeout(() => {
+            if (exito) {
+                resolve("✅ Usuario encontrado: Juan Pérez"); // Se ejecuta el .then()
+            } else {
+                reject("❌ Error: Usuario no existe"); // Se ejecuta el .catch()
+            }
+        }, 2000);
     });
+
+    // 6. Consumimos la promesa (manejamos los resultados)
+    promesa
+        .then(mensaje => {
+            // Se ejecuta si la promesa fue exitosa (resolve)
+            texto.innerText = mensaje;
+        })
+        .catch(error => {
+            // Se ejecuta si la promesa falló (reject)
+            texto.innerText = error;
+        });
+};
+
+// 7. Asignamos la función al evento 'click' del botón
+boton.addEventListener("click", consultarBaseDeDatos);

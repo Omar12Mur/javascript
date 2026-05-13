@@ -6,13 +6,113 @@
     <title>Document</title>
 </head>
 <body>
+    <div>
+        <h1>Objetos en JavaScript</h1>
+        <p>Investigar acerca de los objectos en javascript y hacer un ejemplo de 3 funciones de los objetos</p>
+        <p>
+            Los objetos en JavaScript son, en esencia, colecciones de propiedades relacionadas.
+            Si piensas en un objeto como una "entidad" (como un auto o un usuario),las propiedades definen sus características y los métodos definen sus acciones.
+            A diferencia de otros lenguajes, los objetos en JavaScript son extremadamente dinámicos:puedes añadir, modificar o eliminar propiedades en tiempo de ejecución.
+            Conceptos Clave de los Objetos
+            Estructura Clave-Valor: Cada propiedad tiene un nombre (clave) y un valor asociado 
+            (que puede ser un número, string, otro objeto o una función).
+            Sintaxis de Llaves: Se definen comúnmente usando la notación literal: { }.
+            Métodos: Cuando una función es propiedad de un objeto, se le llama método.
+    </div>
+    <div>
+        <h2>Object.keys()</h2>
+        <p>Devuelve las claves del objeto.</p>
+        <button onclick="mostrarKeys()">Mostrar keys</button>
+        <pre id="resultadoKeys"></pre>
+        <hr>
+        <h2>Object.values()</h2>
+        <p>Devuelve los valores del objeto.</p>
+        <button onclick="mostrarValues()">Mostrar values</button>
+        <pre id="resultadoValues"></pre>
+        <hr>
+        <h2>Object.entries()</h2>
+        <p>Devuelve clave y valor juntos.</p>
+        <button onclick="mostrarEntries()">Mostrar entries</button>
+        <pre id="resultadoEntries"></pre>
+    </div>
+    <div>
+        <p>
+            <h1>Ciclos en JavaScript</h1>
+            <p>Investigar que son los ciclos en javascript y utilizar 2 ejemplos con arrays?</p>
+            Los ciclos (o bucles) en JavaScript son estructuras de control que permiten ejecutar un bloque de código de forma repetitiva mientras se cumpla una condición específica. Son fundamentales para automatizar tareas y, sobre todo, para procesar colecciones de datos.
+            <h1>Conceptos Básicos de los Ciclos</h1>
+            <p>Un ciclo generalmente consta de tres partes:
+            <br>
+            <b>Inicio:</b> Donde se declara la variable de control (ej. let i = 0).
+            <br>
+            <b>Condición:</b> El ciclo se ejecuta mientras esto sea verdadero (ej. i < 10).
+            <br>
+            <b>Actualización:</b> El paso que modifica la variable para que el ciclo eventualmente termine (ej. i++).
+            <h1>Ejemplos Prácticos con Arrays</h1>
+            Los arrays y los ciclos van de la mano. Aquí te presento dos formas comunes de recorrerlos:
+            1. El ciclo for clásico
+            Es el más versátil. Te permite tener un control total sobre el índice (la posición) del elemento que estás consultando.
+            Escenario: Queremos duplicar el valor de cada número en una lista.
+        </p>
+
+        <button onclick="mostrarCiclo()">Ejecutar ciclo</button>
+        <pre id="resultado"></pre>
+
+        <p>El segundo ejemplo utiliza el ciclo forEach, que es un método de los arrays en JavaScript. Este ciclo permite recorrer cada elemento de un arreglo de forma automática, sin necesidad de usar un índice como en el ciclo for.
+        En este ejemplo se crea un arreglo llamado frutas que contiene varios nombres de frutas. Luego se usa forEach() para recorrer cada elemento del arreglo. En cada vuelta del ciclo, se toma una fruta y se muestra en pantalla.
+        Este tipo de ciclo es más sencillo y fácil de leer, ya que no necesita una variable de control como i, y se enfoca directamente en los elementos del array.</p>
+        <button onclick="mostrarForEach()">Ejecutar forEach</button>
+        <pre id="resultado2"></pre>
+    </div>
+    <div>
+        <p>
+            <h1>Promesas en JavaScript</h1>
+            <p>Investigar que son las promesas en javascript y dar 2 ejemplos</p>
+            <p>En JavaScript, una Promesa es un objeto que representa el éxito o el fracaso eventual de una operación asíncrona.
+            Imagina que pides comida a domicilio: el restaurante te da un "ticket". Ese ticket no es la comida,
+            pero es la promesa de que la recibirás. Mientras esperas, la promesa está pendiente. Si la comida llega, la promesa se cumple;
+            si el restaurante se queda sin ingredientes, la promesa se rechaza.
+
+            Estados de una Promesa
+            Pending (Pendiente): Estado inicial, no se ha cumplido ni rechazado.
+            Fulfilled (Cumplida): La operación se completó con éxito.
+            Rejected (Rechazada): La operación falló.
+
+            Ejemplo 1: Creación de una Promesa básica
+            En este ejemplo, simulamos una validación de seguridad simple.
+            </p>
+        <h3>Estado del Servidor</h3>
+        <button id="btnEjecutar">Consultar Datos</button>
+        <p id="resultado1">Esperando acción...</p>
+    </div>
+    <div>
+        <h1>Fetch API en JavaScript</h1>
+        <p>Investigar que es fetch en javascript y dar un ejemplo</p>
+        <p>La función fetch() es una herramienta moderna de JavaScript que permite realizar peticiones HTTP (como obtener o enviar datos)
+        a un servidor de forma asíncrona. Es la evolución de la antigua tecnología XMLHttpRequest.
+        Básicamente, fetch le dice al navegador: "Ve a esta dirección, tráeme la información que encuentres y avísame cuando termines".
+
+        ¿Cómo funciona?
+        Cuando ejecutas fetch(), la función devuelve inmediatamente una Promesa.
+
+        Si la petición se completa, la promesa se resuelve en un objeto Response (la respuesta del servidor).
+
+        Si hay un error de red, la promesa se rechaza.</p>
+    </div>
+
+
+
+
+
+
+
     <!-- <script src="Funciones.js"></script> -->
     <!-- <script src="condicionales.js"></script> -->
     <!-- <script src="operacionesBasicas.js"></script> -->
     <!-- <script src="arrays.js"></script> -->
-    <!-- <script src="objetos.js"></script> -->
-    <!-- <script src="ciclos.js"></script> -->
-    <!-- <script src="promesas.js"></script> -->
-    <script src="fetch.js"></script>
+    <script src="objetos.js"></script>
+    <script src="ciclos.js"></script>
+    <script src="promesas.js"></script>
+    <!-- <script src="fetch.js"></script> -->
 </body>
 </html>
